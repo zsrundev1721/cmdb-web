@@ -37,6 +37,15 @@ var router = new Router({
       name: "login",
       meta: { name: "登录" },
       component: _import("login/Login"),
+    },
+    {
+      path: "/404",
+      name: "404",
+      component: function() { return import("@/views/error/NotFound") }
+    },
+    {
+      path: "*",
+      redirect: "/404"
     }
   ]
 })

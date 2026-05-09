@@ -18,6 +18,12 @@
       :style="{width: this.width_map[this.type]+'px'}"
       placeholder="结束日期">
     </el-date-picker>
+    <el-button-group style="margin-left:8px">
+      <el-button size="mini" @click="setQuickRange('today')">今天</el-button>
+      <el-button size="mini" @click="setQuickRange('week')">本周</el-button>
+      <el-button size="mini" @click="setQuickRange('month')">本月</el-button>
+      <el-button size="mini" @click="setQuickRange('year')">本年</el-button>
+    </el-button-group>
   </div>
 
 </template>
@@ -56,6 +62,31 @@
       }
     },
     methods: {
+      setQuickRange(range){
+        var now = new Date()
+        var start, end
+        switch(range){
+          case 'today':
+            start = moment(now).startOf('day').toDate()
+            end = moment(now).endOf('day').toDate()
+            break
+          case 'week':
+            start = moment(now).startOf('week').toDate()
+            end = moment(now).endOf('week').toDate()
+            break
+          case 'month':
+            start = moment(now).startOf('month').toDate()
+            end = moment(now).endOf('month').toDate()
+            break
+          case 'year':
+            start = moment(now).startOf('year').toDate()
+            end = moment(now).endOf('year').toDate()
+            break
+        }
+        this.parent.params[this.start_para] = start
+        this.parent.params[this.end_para] = end
+        this.parent.get_data(true)
+      },
       on_change(){
         const map = {
           date: "day",

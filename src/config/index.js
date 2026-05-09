@@ -1,10 +1,7 @@
-
-
-import dev from "./dev"
-import pro from "./pro"
-
-console.log("process.env.NODE_ENV: ", process.env.NODE_ENV)
-
-const export_config = Object.assign({}, dev,process.env.NODE_ENV === "production" ? pro : {})
-
-export default export_config
+let base_url = process.env.API_BASE_URL
+if (!base_url) {
+  base_url = window.location.protocol + "//" + window.location.host + "/api/v1/"
+}
+export default {
+  base_url: base_url
+}

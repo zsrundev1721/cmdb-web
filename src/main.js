@@ -23,6 +23,7 @@ import "font-awesome/css/font-awesome.min.css"
 import c_filters from "@/utils/filters"
 import c_plugins from "@/utils/plugins"
 import c_components from "@/utils/components"
+import c_debounce from "@/utils/debounce"
 
 Vue.config.productionTip = false
 
@@ -32,6 +33,7 @@ Vue.use(c_plugins)
 Vue.use(c_components)
 
 Vue.use(df_admin, api)
+Vue.use(c_debounce)
 
 const requireComponent = require.context(
   // 其组件目录的相对路径

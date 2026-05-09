@@ -109,6 +109,18 @@ master.interceptors.request.use(config => {
 master.interceptors.response.use(response => {
   return response
 }, error => {
+  var config = error.config
+  if (!config || config.__retryCount === undefined) {
+    error.config.__retryCount = 0
+  }
+  if (error.config.__retryCount < 3 && (!error.response || error.response.status >= 500)) {
+    error.config.__retryCount++
+    return new Promise(function(resolve) {
+      setTimeout(function() {
+        resolve(master(error.config))
+      }, error.config.__retryCount * 1000)
+    })
+  }
   if (!error.response) {
     if (axios.isCancel(error)) {
       console.log("跳转取消")

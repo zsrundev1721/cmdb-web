@@ -53,13 +53,33 @@
           this.$message.warning("单次最大支持1000条")
           return
         }
+        this.loading = true
         var params = Object.assign({}, this.parent.params)
         params._format = this.l_params._format
         params.page = this.l_params.page
         params.page_size = this.l_params.page_size
         var params_str = params_serializer(params)
-        window.open(`${baseURL}${this.url}?${params_str}`, name="_blank")
-        this.is_visible = false
+        var exportUrl = `${baseURL}${this.url}?${params_str}`
+        var vm = this
+        var xhr = new XMLHttpRequest()
+        xhr.open('GET', exportUrl, true)
+        xhr.setRequestHeader('Authorization', vm.$store.state.token || '')
+        xhr.responseType = 'blob'
+        xhr.onload = function() {
+          vm.loading = false
+          vm.is_visible = false
+          var link = document.createElement('a')
+          link.href = URL.createObjectURL(xhr.response)
+          link.download = 'export.' + vm.l_params._format
+          link.click()
+          URL.revokeObjectURL(link.href)
+          vm.$message.success('导出成功')
+        }
+        xhr.onerror = function() {
+          vm.loading = false
+          vm.$message.error('导出失败，请重试')
+        }
+        xhr.send()
       }
     }
   }

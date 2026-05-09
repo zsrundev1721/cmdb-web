@@ -1,6 +1,6 @@
 <template>
   <section style="display: flex; flex-flow: column; height: 100%; min-width: 1300px; overflow: auto">
-    <header style="height: 80px">
+    <header>
       <c-header></c-header>
     </header>
     <section style="height: 100%; flex: 1; display: flex; flex-flow: row">

@@ -1,14 +1,15 @@
 <template>
-  <el-menu background-color="#409EFF"
-           text-color="#fff"
-           active-text-color="#ffd04b" mode="horizontal" :default-active="$route.name"
-           @select="(key, path)=>this.$router.push({ name: key })">
-        <span
-          style="float: left; margin-right: 60px; line-height: 60px; margin-left: 50px; font-family: Montserrat-Regular; letter-spacing:2px; font-weight: 800; color: #FFFFFF; font-size: 36px; height: 100%; display: inline-block; box-sizing: border-box; vertical-align: middle;">ForceCMDB
-        </span>
-    <c-menu-item v-for="(item, index) in $store.state.filtered_menu" :key="index" :item="item">
-    </c-menu-item>
-    <div style="display: flex; height: 60px; align-items: center; justify-content: flex-end">
+  <div>
+    <el-menu background-color="#409EFF"
+             text-color="#fff"
+             active-text-color="#ffd04b" mode="horizontal" :default-active="$route.name"
+             @select="(key, path)=>this.$router.push({ name: key })">
+          <span
+            style="float: left; margin-right: 60px; line-height: 60px; margin-left: 50px; font-family: Montserrat-Regular; letter-spacing:2px; font-weight: 800; color: #FFFFFF; font-size: 36px; height: 100%; display: inline-block; box-sizing: border-box; vertical-align: middle;">ForceCMDB
+          </span>
+      <c-menu-item v-for="(item, index) in $store.state.filtered_menu" :key="index" :item="item">
+      </c-menu-item>
+      <div style="display: flex; height: 60px; align-items: center; justify-content: flex-end">
       <ul class="c_ul">
         <li class="c_li" @click="on_open_api_docs">
           <i class="fa fa-file-text" aria-hidden="true" style="margin-right: 5px"></i>API文档
@@ -50,7 +51,12 @@
         </li>
       </ul>
     </div>
-  </el-menu>
+    </el-menu>
+    <el-breadcrumb separator="/" style="padding:8px 20px;background:#f5f5f5;font-size:13px">
+      <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
+      <el-breadcrumb-item v-if="$route.meta && $route.meta.name">{{ $route.meta.name }}</el-breadcrumb-item>
+    </el-breadcrumb>
+  </div>
 </template>
 
 <script>

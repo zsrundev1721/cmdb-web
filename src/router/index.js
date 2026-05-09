@@ -17,21 +17,25 @@ var router = new Router({
     {
       path: "/test2",
       name: "test2",
+      meta: { name: "测试" },
       component: _import("test/Test2"),
     },
     {
       path: "/test3",
       name: "test3",
+      meta: { name: "测试" },
       component: _import("test/Test3"),
     },
     {
       path: "/test4",
       name: "test4",
+      meta: { name: "测试" },
       component: _import("test/Test4"),
     },
     {
       path: "/login",
       name: "login",
+      meta: { name: "登录" },
       component: _import("login/Login"),
     }
   ]
@@ -136,6 +140,8 @@ router.beforeEach((to, from, next) => {
   next()                                                                         //如果匹配到正确跳转
 })
 
-router.afterEach(function() {
+router.afterEach(function(to) {
   routeProgress.done()
+  var title = to.meta && to.meta.name ? to.meta.name.trim() : ''
+  document.title = title ? title + ' - CMDB' : 'CMDB 资产管理系统'
 })

@@ -6,6 +6,7 @@ import app from "@/main"
 
 import url from "@/utils/url"
 import { menu } from "@/router/menu"
+import routeProgress from "@/utils/route-progress"
 
 const _import = require('./_import_' + process.env.NODE_ENV)
 
@@ -110,6 +111,7 @@ export const init_router = () => {
 
 //每次路由跳转预处理
 router.beforeEach((to, from, next) => {
+  routeProgress.start()
   // 如果为测试页面直接跳转
   if (to.name && to.name.startsWith("test")) {
     next()
@@ -132,4 +134,8 @@ router.beforeEach((to, from, next) => {
   }
   store.commit("reset_canceltoken")                                             //取消当前所有访问
   next()                                                                         //如果匹配到正确跳转
+})
+
+router.afterEach(function() {
+  routeProgress.done()
 })

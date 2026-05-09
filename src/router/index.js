@@ -15,24 +15,6 @@ Vue.use(Router)
 var router = new Router({
   routes: [
     {
-      path: "/test2",
-      name: "test2",
-      meta: { name: "测试" },
-      component: _import("test/Test2"),
-    },
-    {
-      path: "/test3",
-      name: "test3",
-      meta: { name: "测试" },
-      component: _import("test/Test3"),
-    },
-    {
-      path: "/test4",
-      name: "test4",
-      meta: { name: "测试" },
-      component: _import("test/Test4"),
-    },
-    {
       path: "/login",
       name: "login",
       meta: { name: "登录" },
@@ -125,11 +107,6 @@ export const init_router = () => {
 //每次路由跳转预处理
 router.beforeEach((to, from, next) => {
   routeProgress.start()
-  // 如果为测试页面直接跳转
-  if (to.name && to.name.startsWith("test")) {
-    next()
-    return
-  }
   // 如果尚未登录且访问的不是登录页面跳转到登录页面
   if (to.name != "login" && !store.state.user_info.id) {
     next({ name: "login", query: { "next_path": to.fullPath } })

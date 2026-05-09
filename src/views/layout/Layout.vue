@@ -7,7 +7,9 @@
       <!--      <c-aside style="height: 100%"></c-aside>-->
       <main style="height: 100%; flex: 1; overflow: auto">
         <div style="height: 100%;">
-          <router-view></router-view>
+          <keep-alive :max="10">
+            <router-view></router-view>
+          </keep-alive>
         </div>
       </main>
     </section>

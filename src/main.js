@@ -25,6 +25,7 @@ import c_plugins from "@/utils/plugins"
 import c_components from "@/utils/components"
 import c_debounce from "@/utils/debounce"
 import c_permission from "@/utils/permission"
+import c_custom_loading from "@/utils/custom-loading"
 
 Vue.config.productionTip = false
 
@@ -36,6 +37,7 @@ Vue.use(c_components)
 Vue.use(df_admin, api)
 Vue.use(c_debounce)
 Vue.use(c_permission)
+Vue.use(c_custom_loading)
 
 const requireComponent = require.context(
   // 其组件目录的相对路径
